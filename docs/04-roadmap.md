@@ -99,7 +99,8 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
   kinds in the author's own logs from the three cars.
 - In the Simulator each car is recognised and all its signals arrive. After a simulated adapter stall, values
   returned by themselves in 13 s.
-- The checks for GitHub are written, but have never run there: the repository isn't on GitHub yet.
+- On GitHub the tests, the private-data scan and the Canopy Link build pass. The Canopy build has not run there yet:
+  GitHub had no Mac free for it.
 - **Open:** both 🚗 points, in all three cars. Redlines for the profiles.
 
 ---

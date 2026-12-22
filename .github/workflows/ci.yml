@@ -14,22 +14,22 @@ jobs:
       - uses: actions/checkout@v6
       - run: scripts/check-private-data.sh
 
-  tests:
+  # One job for everything that needs a Mac: GitHub is often short of them, and each job waits for its own.
+  mac:
     runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
-      - run: swift test
+      - name: Tests
+        run: swift test
         working-directory: Packages/CockpitKit
-
-  apps:
-    runs-on: xcode-27
-    timeout-minutes: 20
-    strategy:
-      matrix:
-        scheme: [Canopy, CanopyLink]
-    steps:
-      - uses: actions/checkout@v6
-      - run: >
-          xcodebuild -project App/Canopy.xcodeproj -scheme ${{ matrix.scheme }}
+      - name: Build Canopy (iPad)
+        if: ${{ !cancelled() }}
+        run: >
+          xcodebuild -project App/Canopy.xcodeproj -scheme Canopy
+          -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Build Canopy Link (iPhone)
+        if: ${{ !cancelled() }}
+        run: >
+          xcodebuild -project App/Canopy.xcodeproj -scheme CanopyLink
           -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
