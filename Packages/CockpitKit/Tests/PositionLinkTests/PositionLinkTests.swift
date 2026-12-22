@@ -1,0 +1,65 @@
+import Foundation
+import Testing
+@testable import PositionLink
+
+@Suite(.timeLimit(.minutes(1))) struct PositionLinkTests {
+    // Made-up position in the sea.
+    static func fix(_ i: Int) -> PositionFix {
+        PositionFix(time: Double(i), latitude: 40, longitude: -20, accuracy: 5, speed: 30, course: 90)
+    }
+
+    @Test func framingSurvivesAnySplit() throws {
+        let all = try [LinkMessage.hello(name: "a\nb", version: 1), .fix(Self.fix(1)), .alive]
+        let bytes = try all.map(LinkFraming.encode).reduce(Data(), +)
+        for size in [1, 7, 1000] {
+            var f = LinkFraming(); var out: [LinkMessage] = []
+            for s in stride(from: 0, to: bytes.count, by: size) { out += try f.append(bytes[s..<min(s + size, bytes.count)]) }
+            #expect(out == all)
+        }
+    }
+
+    @Test func framingRejectsForeignData() {
+        var f = LinkFraming()
+        #expect(throws: (any Error).self) { try f.append(Data("GET / HTTP/1.1\r\n".utf8)) }
+        var g = LinkFraming()
+        #expect(throws: (any Error).self) { try g.append(Data(repeating: 65, count: 20_000)) }
+    }
+
+    /// Positions arrive, and arrive again after the iPad's side disappears and comes back.
+    @Test func deliversAndReconnects() async {
+        let port: UInt16 = 52781
+        let sender = PositionSender(name: "phone", target: .address("127.0.0.1", port: port), loopbackOnly: true, silenceLimit: 1)
+        sender.start()
+        let feeder = Task { var i = 0; while !Task.isCancelled { sender.send(Self.fix(i)); i += 1; try? await Task.sleep(for: .milliseconds(20)) } }
+        defer { feeder.cancel(); sender.stop() }
+        for _ in 0..<2 {
+            let receiver = PositionReceiver(name: nil, port: port, loopbackOnly: true, silenceLimit: 1)
+            receiver.start()
+            var named = false, fixes = 0
+            for await e in receiver.events {
+                if e == .connected("phone") { named = true }
+                if case .fix(let f) = e { fixes += 1; #expect(f.latitude == 40 && f.speed == 30) }
+                if fixes == 10 { break }
+            }
+            #expect(named)
+            receiver.stop()
+        }
+    }
+
+    /// With no positions to send, the heartbeat alone keeps the link up.
+    @Test func quietLinkStaysUp() async throws {
+        let port: UInt16 = 52782
+        let receiver = PositionReceiver(name: nil, port: port, loopbackOnly: true, silenceLimit: 0.6)
+        receiver.start()
+        let sender = PositionSender(name: "phone", target: .address("127.0.0.1", port: port), loopbackOnly: true, silenceLimit: 0.6)
+        sender.start()
+        defer { sender.stop() }
+        Task { try? await Task.sleep(for: .seconds(2)); receiver.stop() }
+        var log: [PositionReceiver.Event] = []
+        for await e in receiver.events {
+            log.append(e)
+            if case .disconnected = e { break }
+        }
+        #expect(log.last == .disconnected("stopped"))
+    }
+}

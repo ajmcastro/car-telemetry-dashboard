@@ -1,0 +1,8 @@
+{
+  "id": "mazda-mx5-nd-15",
+  "name": "Mazda MX-5 ND 1.5",
+  "vinPrefixes": ["JMZND6"],
+  "fuel": "petrol",
+  "tankLitres": 45,
+  "rpmPerKmhByGear": [135, 81, 54, 42, 33.5, 26]
+}

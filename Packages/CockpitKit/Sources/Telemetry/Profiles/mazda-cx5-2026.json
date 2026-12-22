@@ -1,0 +1,8 @@
+{
+  "id": "mazda-cx5-2026",
+  "name": "Mazda CX-5 petrol mild hybrid (2026)",
+  "vinPrefixes": ["YCMKM0"],
+  "fuel": "petrol",
+  "tankLitres": 56,
+  "chargingCurrentIsNegative": true
+}

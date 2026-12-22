@@ -1,0 +1,418 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CA0000000000000000001100 /* OBDKit in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001200 /* OBDKit */; };
+		CA0000000000000000001101 /* OBDSimulator in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001201 /* OBDSimulator */; };
+		CA0000000000000000001102 /* PositionLink in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001202 /* PositionLink */; };
+		CA0000000000000000001103 /* Telemetry in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001203 /* Telemetry */; };
+		CA0000000000000000002100 /* PositionLink in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000002200 /* PositionLink */; };
+		CA0000000000000000002101 /* Telemetry in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000002201 /* Telemetry */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CA0000000000000000001001 /* Canopy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Canopy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA0000000000000000002001 /* CanopyLink.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CanopyLink.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA0000000000000000000010 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		CA0000000000000000001002 /* Canopy */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Canopy;
+			sourceTree = "<group>";
+		};
+		CA0000000000000000002002 /* CanopyLink */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CanopyLink;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CA0000000000000000001003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA0000000000000000001100 /* OBDKit in Frameworks */,
+				CA0000000000000000001101 /* OBDSimulator in Frameworks */,
+				CA0000000000000000001102 /* PositionLink in Frameworks */,
+				CA0000000000000000001103 /* Telemetry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000002003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA0000000000000000002100 /* PositionLink in Frameworks */,
+				CA0000000000000000002101 /* Telemetry in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CA0000000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				CA0000000000000000001002 /* Canopy */,
+				CA0000000000000000002002 /* CanopyLink */,
+				CA0000000000000000000031 /* Config */,
+				CA0000000000000000000032 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000031 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				CA0000000000000000000010 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		CA0000000000000000000032 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CA0000000000000000001001 /* Canopy.app */,
+				CA0000000000000000002001 /* CanopyLink.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CA0000000000000000001006 /* Canopy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA0000000000000000001007;
+			buildPhases = (
+				CA0000000000000000001005 /* Sources */,
+				CA0000000000000000001003 /* Frameworks */,
+				CA0000000000000000001004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CA0000000000000000001002 /* Canopy */,
+			);
+			name = Canopy;
+			packageProductDependencies = (
+				CA0000000000000000001200 /* OBDKit */,
+				CA0000000000000000001201 /* OBDSimulator */,
+				CA0000000000000000001202 /* PositionLink */,
+				CA0000000000000000001203 /* Telemetry */,
+			);
+			productName = Canopy;
+			productReference = CA0000000000000000001001 /* Canopy.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CA0000000000000000002006 /* CanopyLink */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA0000000000000000002007;
+			buildPhases = (
+				CA0000000000000000002005 /* Sources */,
+				CA0000000000000000002003 /* Frameworks */,
+				CA0000000000000000002004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CA0000000000000000002002 /* CanopyLink */,
+			);
+			name = CanopyLink;
+			packageProductDependencies = (
+				CA0000000000000000002200 /* PositionLink */,
+				CA0000000000000000002201 /* Telemetry */,
+			);
+			productName = CanopyLink;
+			productReference = CA0000000000000000002001 /* CanopyLink.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA0000000000000000000040 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = CA0000000000000000000022;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"pt-PT",
+			);
+			mainGroup = CA0000000000000000000030;
+			packageReferences = (
+				CA0000000000000000000041 /* XCLocalSwiftPackageReference "../Packages/CockpitKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CA0000000000000000000032 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CA0000000000000000001006 /* Canopy */,
+				CA0000000000000000002006 /* CanopyLink */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CA0000000000000000001004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000002004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CA0000000000000000001005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0000000000000000002005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CA0000000000000000001008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CA0000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Canopy-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Canopy";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy receives your position from Canopy Link on your iPhone.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		CA0000000000000000001009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CA0000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Canopy-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Canopy";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy receives your position from Canopy Link on your iPhone.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		CA0000000000000000002008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CA0000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/CanopyLink-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Canopy Link";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy Link sends your position to Canopy on your iPad.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Canopy Link sends your position to Canopy on your iPad, also while this iPhone is locked.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy.link";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CA0000000000000000002009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CA0000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/CanopyLink-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Canopy Link";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy Link sends your position to Canopy on your iPad.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Canopy Link sends your position to Canopy on your iPad, also while this iPhone is locked.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy.link";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		CA0000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CA0000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CA0000000000000000001007 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA0000000000000000001008 /* Debug */,
+				CA0000000000000000001009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA0000000000000000002007 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA0000000000000000002008 /* Debug */,
+				CA0000000000000000002009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA0000000000000000000022 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA0000000000000000000020 /* Debug */,
+				CA0000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CA0000000000000000000041 /* XCLocalSwiftPackageReference "../Packages/CockpitKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/CockpitKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CA0000000000000000001200 /* OBDKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OBDKit;
+		};
+		CA0000000000000000001201 /* OBDSimulator */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OBDSimulator;
+		};
+		CA0000000000000000001202 /* PositionLink */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PositionLink;
+		};
+		CA0000000000000000001203 /* Telemetry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Telemetry;
+		};
+		CA0000000000000000002200 /* PositionLink */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PositionLink;
+		};
+		CA0000000000000000002201 /* Telemetry */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Telemetry;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CA0000000000000000000040 /* Project object */;
+}

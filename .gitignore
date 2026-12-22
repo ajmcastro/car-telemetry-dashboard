@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+
+# Signing: team ID and bundle prefix stay on your Mac
+Signing.local.xcconfig
+
+# Real drives hold a VIN and positions: never commit them
+/data/
+*.dlg
+*.sqlite
+*.sqlite-*
+*.gpx
+CSVLog_*.csv
+!/Samples/**
+
+# Claude Code, personal settings
+.claude/settings.local.json

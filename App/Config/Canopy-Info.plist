@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Only the keys that build settings can't express; Xcode generates the rest. -->
+	<key>UISupportedExternalAccessoryProtocols</key>
+	<array>
+		<string>com.obdlink</string>
+	</array>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_canopy-link._tcp</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>external-accessory</string>
+	</array>
+</dict>
+</plist>

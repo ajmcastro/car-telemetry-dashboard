@@ -1,0 +1,8 @@
+{
+  "id": "mazda-cx60-diesel",
+  "name": "Mazda CX-60 3.3 diesel mild hybrid",
+  "vinPrefixes": ["JMZKH0"],
+  "fuel": "diesel",
+  "tankLitres": 58,
+  "chargingCurrentIsNegative": false
+}

@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  private-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: scripts/check-private-data.sh
+
+  tests:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: swift test
+        working-directory: Packages/CockpitKit
+
+  apps:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        scheme: [Canopy, CanopyLink]
+    steps:
+      - uses: actions/checkout@v6
+      - run: >
+          xcodebuild -project App/Canopy.xcodeproj -scheme ${{ matrix.scheme }}
+          -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
