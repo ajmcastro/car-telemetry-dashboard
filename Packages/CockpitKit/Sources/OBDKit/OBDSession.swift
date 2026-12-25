@@ -144,7 +144,7 @@ public actor OBDSession {
         do { _ = try await ask("ATZ") } catch Failure.timeout {
             do { _ = try await ask("ATZ") } catch Failure.timeout { throw Failure.adapterSilent }
         }
-        for c in ["ATE0", "ATL0", "ATS0", "ATH1", "ATI", "STDI", "ATRV"] { _ = try await ask(c) }
+        for c in ["ATE0", "ATL0", "ATS0", "ATH1", "ATI", "STDI", "STI", "ATRV"] { _ = try await ask(c) }
         let hinted = protocolHint.flatMap { try? AdapterCommand("ATSPA\($0)") }
         if let hinted { _ = try await ask(hinted) } else { _ = try await ask("ATSP0") }
     }

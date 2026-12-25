@@ -106,7 +106,7 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 **Car test on 25 December 2026** ([results](07-m1-car-test.md#results-25-december-2026))
 - Met: data back 6 s after an engine restart at most; 5 Hz or more held for 30 minutes in the CX-5 and MX-5.
 - **Not met: 30 minutes in the CX-60.** The rate was fine (7 Hz), but the adapter hung after 20 minutes and only unplugging
-  helped. Next step: update the adapter's firmware, then repeat.
+  helped. The cause is not known: the firmware is current (5.13.1). Next step: repeat the drive.
 
 ---
 

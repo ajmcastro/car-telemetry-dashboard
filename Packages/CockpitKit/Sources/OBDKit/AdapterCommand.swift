@@ -17,7 +17,7 @@ public struct AdapterCommand: Sendable, Equatable, CustomStringConvertible {
     /// Settings and questions for the adapter itself. None of them reaches the car.
     static let adapterCommands: Set<String> = [
         "ATZ",             // restart the adapter
-        "ATI", "STDI",     // who are you
+        "ATI", "STDI", "STI",  // who are you: emulated chip, hardware revision, firmware version
         "ATE0", "ATL0", "ATS0",  // no echo, line feeds or spaces in answers
         "ATH1",            // say which control unit answers
         "ATSP0",           // find the car's protocol by itself

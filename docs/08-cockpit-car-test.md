@@ -6,8 +6,8 @@ told from memory afterwards, because the app logs the times.
 
 ## A. At home, once, 15 minutes
 
-1. **Update the adapter's firmware** with OBDLink's own app, parked, with the car's battery in good shape. Don't interrupt it. Why:
-   [when the adapter stalls](05-vehicle-data.md#when-the-adapter-stalls). Close that app completely afterwards.
+1. **Close OBDLink's own app completely**, so that it doesn't hold the adapter. The firmware is already current (5.13.1). If the adapter
+   hangs again, note the time: [when the adapter stalls](05-vehicle-data.md#when-the-adapter-stalls).
 2. Open **Canopy** on the iPad, read the notice and choose the language.
 3. **Pair the iPhone again.** On the iPad: *Settings › iPhone* shows a code. Type it once into the new **Canopy Link** on the iPhone.
    The old Canopy Link can't connect any more.
@@ -44,7 +44,7 @@ iPad and iPhone on the Mac's Wi-Fi, unlocked. Say which cars and what you notice
 
 | Check | CX-5 | CX-60 | MX-5 |
 |---|---|---|---|
-| Firmware version after the update | | same adapter | same adapter |
+| Firmware version (in the log, after `STI`) | | same adapter | same adapter |
 | Values for 30 minutes without unplugging | | | |
 | Distance within 2 % of the trip meter | | | |
 | Consumption near the car's own | | | |

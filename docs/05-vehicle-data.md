@@ -28,7 +28,8 @@ adapter settings. Everything else is rejected in code and covered by a test: mod
 |---|---|
 | Accessory | OBDLink MX+, model MX201, firmware 2.0.0, hardware 1.0.0 |
 | Protocol string | `com.obdlink`; the session opens, and no approval by the maker was needed for a self-built app |
-| `ATI`, `STDI` | `ELM327 v1.4b`, `OBDLink MX+ r3.1.3` |
+| `ATI`, `STDI` | `ELM327 v1.4b`, `OBDLink MX+ r3.1.3` (the hardware revision, not the firmware) |
+| Firmware | 5.13.1, the current one, read in OBDLink's own app on 25 December 2026. Canopy logs it with `STI` |
 | `ATDPN` | `A7`: CAN, 29-bit identifiers, 500 kbit/s |
 | Speed | about 20 single-value requests per second, so RPM about 10 times per second |
 | First answer after `ATSP0` | about 5 s, while the adapter looks for the protocol. M1 can remember the protocol per car |
@@ -68,12 +69,11 @@ after 12 s, then every 30 s. After the fourth attempt it says: *unplug it and pl
 | MX-5, after 9 minutes | A new session, after 19 s |
 
 In all cases the adapter stayed connected and answered nothing, not even its own name. The app can't restart it: it has no
-command for that which works in this state. **The likely cause is old firmware, but that is not proven.** This adapter runs
-r3.1.3, while version 5 is current, and the release notes of the older sister model MX mention a lock-up on busy CAN networks
-fixed in 3.1.5. Update it with OBDLink's own app, parked, before the next test. Skip 5.12.2, which was withdrawn.
-Sources: [firmware notice](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-version-5-13-0-5-13-1-available/27238),
-[withdrawn version](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-ver-5-12-2-available/24107),
-[OBDLink MX updates](https://www.scantool.net/downloads/updates/obdlink_mx/).
+command for that which works in this state. **The cause is not known.** After the
+drives, OBDLink's own app showed firmware 5.13.1, the current version. An earlier version of this page blamed old firmware because it
+took the hardware revision `r3.1.3` for the firmware version. That was wrong. From now on the log holds the firmware version of every
+session, so a stall can be tied to it.
+Source: [firmware notice](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-version-5-13-0-5-13-1-available/27238).
 
 ## 5.2 Polling plan
 

@@ -64,7 +64,7 @@ Tap the alert to see the page that explains it, or ✓ to accept it. A small sig
 | You see | Do |
 |---|---|
 | **no car** | Ignition on? Adapter in its socket, its light on? Is another device connected to it? |
-| **Adapter stuck** | When parked, unplug it and plug it in again. If it happens often, update its firmware with the OBDLink app |
+| **Adapter stuck** | When parked, unplug it and plug it in again. If it happens often, check with the OBDLink app that its firmware is current |
 | **no GPS** | Is Canopy Link open and the hotspot on? Without a position the car's values go on |
 | *An iPhone tried with another code* | Type the code again in Canopy Link |
 | iPhone: *Found, but no connection* | Open Canopy on the iPad, and type the code again. If that doesn't help, type the address from the iPad's settings |

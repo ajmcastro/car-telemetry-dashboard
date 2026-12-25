@@ -85,6 +85,7 @@ public final class SimulatedAdapter: AdapterLink {
         switch text {
         case "ATZ", "ATI": return "ELM327 v1.4b"
         case "STDI": return "OBDLink MX+ (simulated)"
+        case "STI": return "STN2255 v5.13.1"
         case "ATRV": return c.ignition ? "13.9V" : "12.4V"
         case "ATDPN": return car.longAddresses ? "A7" : "A6"
         case _ where text.hasPrefix("AT"): return "OK"
