@@ -69,10 +69,18 @@ after 12 s, then every 30 s. After the fourth attempt it says: *unplug it and pl
 | MX-5, after 9 minutes | A new session, after 19 s |
 
 In all cases the adapter stayed connected and answered nothing, not even its own name. The app can't restart it: it has no
-command for that which works in this state. **The cause is not known.** After the
-drives, OBDLink's own app showed firmware 5.13.1, the current version. An earlier version of this page blamed old firmware because it
-took the hardware revision `r3.1.3` for the firmware version. That was wrong. From now on the log holds the firmware version of every
-session, so a stall can be tied to it.
+command for that which works in this state. **The cause is not known**, but this is:
+
+- **Not old firmware.** The adapter already had 5.13.1, the current version, during the drives of 25 December 2026. An earlier version
+  of this page blamed the firmware, because it took the hardware revision `r3.1.3` for the firmware version.
+- **The stall begins inside an answer.** In the CX-60 and the MX-5 the log shows the car's answer arriving in part, without the adapter's
+  closing `>`. So the car was answering, and the adapter or its Bluetooth side stopped passing data on.
+- **No warning before it.** The request rate was normal until the last seconds, the iPad's Wi-Fi didn't change in the
+  two minutes before, and heat was nominal. The stalls came after about 8,000 (CX-5, MX-5) and 21,000 requests (CX-60), so no fixed number.
+- **In the CX-60 it was not the app alone**, since restarting the app didn't help and unplugging did. Whether Canopy's fast requests
+  provoke it is open. A drive with OBDLink's own app instead of Canopy is the next test.
+
+From now on the log holds the firmware version of every session.
 Source: [firmware notice](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-version-5-13-0-5-13-1-available/27238).
 
 ## 5.2 Polling plan

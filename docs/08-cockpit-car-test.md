@@ -8,6 +8,8 @@ told from memory afterwards, because the app logs the times.
 
 1. **Close OBDLink's own app completely**, so that it doesn't hold the adapter. The firmware is already current (5.13.1). If the adapter
    hangs again, note the time: [when the adapter stalls](05-vehicle-data.md#when-the-adapter-stalls).
+   After a hang, make one drive of 30 minutes or more in the same car with OBDLink's own app showing live values and Canopy closed. If that
+   hangs too, the fault is not in Canopy and OBDLink's support should hear about it.
 2. Open **Canopy** on the iPad, read the notice and choose the language.
 3. **Pair the iPhone again.** On the iPad: *Settings › iPhone* shows a code. Type it once into the new **Canopy Link** on the iPhone.
    The old Canopy Link can't connect any more.
