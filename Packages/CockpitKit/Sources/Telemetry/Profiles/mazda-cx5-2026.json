@@ -4,5 +4,10 @@
   "vinPrefixes": ["YCMKM0"],
   "fuel": "petrol",
   "tankLitres": 56,
-  "chargingCurrentIsNegative": true
+  "cautionRpm": 6000,
+  "redline": 6500,
+  "maxRpm": 8000,
+  "chargingCurrentIsNegative": true,
+  "mass": 1730,
+  "dragArea": 0.8
 }

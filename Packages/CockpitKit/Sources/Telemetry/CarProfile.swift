@@ -12,8 +12,16 @@ public struct CarProfile: Codable, Sendable, Equatable {
     public var vinPrefixes: [String]
     public var fuel: Fuel?
     public var tankLitres: Double?
-    /// Where the red zone of the rev counter begins.
+    /// Where the red zone of the rev counter begins, the hatched zone before it if there is one, and the end of the dial.
     public var redline: Double?
+    public var cautionRpm: Double?
+    public var maxRpm: Double?
+    /// Coolant and oil temperatures that deserve a caution. Unset means cautious general limits.
+    public var coolantLimit: Double?
+    public var oilLimit: Double?
+    /// Kilograms with driver, and frontal area times drag coefficient in m², for the fuel estimate.
+    public var mass: Double?
+    public var dragArea: Double?
     /// Which way the car counts the hybrid battery's current. Unset means that it's unknown and not shown.
     public var chargingCurrentIsNegative: Bool?
     /// Engine speed divided by road speed in each gear, for cars that don't report the gear.

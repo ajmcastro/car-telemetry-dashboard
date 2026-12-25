@@ -17,6 +17,8 @@ public enum Signal: String, CaseIterable, Codable, Sendable {
     case odometer, outside, barometer, runTime
     // Computed
     case torque, power, boost, consumption
+    // Not from the car: the iPad's motion sensors (g) and the position (%)
+    case acceleration, cornering, gradient
 
     /// How often a value is wanted, unless a page asks for more.
     public enum Pace: Sendable { case fast, page, slow, once, computed }
@@ -78,6 +80,8 @@ public enum Signal: String, CaseIterable, Codable, Sendable {
         case .power: Info(unit: "kW", pace: .computed, range: -500...1500)
         case .boost: Info(unit: "kPa", pace: .computed, range: -110...400)
         case .consumption: Info(unit: "L/100 km", pace: .computed, range: 0...200)
+        case .acceleration, .cornering: Info(unit: "g", pace: .computed, range: -3...3)
+        case .gradient: Info(unit: "%", pace: .computed, range: -40...40)
         }
     }
 

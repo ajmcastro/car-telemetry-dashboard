@@ -3,25 +3,26 @@
 **Milestones start only when the owner says so** (for example "Start M0"). Each ends with something that
 runs and can be tried, then a short review before the next.
 
-**Status: M1 built, its [car test](07-m1-car-test.md) is open. M0: decision *go*.** The [car test](06-m0-car-test.md) settled both main risks: the MX+ talks to our app,
-and the iPhone's position reaches the iPad. Open points are listed under M0.
+**Status on 25 December 2026: M0 and M1 are tested in the cars. M2 to M10 are built** (the owner asked for M1 to M10 in one go)
+**and tested on the Mac and in the Simulator only.** Everything marked 🚗 waits for the [cockpit car test](08-cockpit-car-test.md).
+One M1 point failed: the adapter hung in the CX-60 ([what is known](05-vehicle-data.md#when-the-adapter-stalls)).
 
 Size compares milestones with each other: S small, M medium, L large.
-🚗 marks work that needs the iPad and the car. ⬜ not started, 🔶 in progress, ✅ done.
+🚗 marks work that needs the iPad and the car. ⬜ not started, 🔶 built, with open points, ✅ done.
 
 | | Milestone | What you can do at the end | Size | |
 |---|---|---|---|---|
-| 🔶 | [M0](#m0--first-contact) First contact | See your car's RPM in our own app | S | 🚗 |
+| ✅ | [M0](#m0--first-contact) First contact | See your car's RPM in our own app | S | 🚗 |
 | 🔶 | [M1](#m1--data-engine) Data engine | Every value your car offers, as fast as the link allows; a simulated car | L | 🚗 |
-| ⬜ | [M2](#m2--cockpit) Cockpit | The FLY page, themes, rail and instruments | L | 🚗 |
-| ⬜ | [M3](#m3--system-pages) System pages | ENG, SYS and FUEL, adapted to each car | M | 🚗 |
-| ⬜ | [M4](#m4--map-and-trips) Map and trips | The drive drawn live on the map, with the iPhone as GPS; trips saved, replayed, exported | L | 🚗 |
-| ⬜ | [M5](#m5--weather-ahead) Weather ahead | The weather you will meet, where and when | L | 🚗 |
-| ⬜ | [M6](#m6--alerts-and-voice) Alerts and voice | Master Caution, spoken callouts, trouble codes, automatic pages | M | 🚗 |
-| ⬜ | [M7](#m7--fuel-and-range) Fuel and range | Arrive-with-reserve prediction, fuel stops, rest reminder | M | 🚗 |
-| ⬜ | [M8](#m8--learning-and-copilot) Learning and copilot | "Not like your car", briefing and debrief | L | 🚗 |
-| ⬜ | [M9](#m9--hardening) Hardening | A long summer drive without surprises | M | 🚗 |
-| ⬜ | [M10](#m10--public-release) Public release | A stranger can build and use it from the README | M | |
+| 🔶 | [M2](#m2--cockpit) Cockpit | The FLY page, themes, rail and instruments | L | 🚗 |
+| 🔶 | [M3](#m3--system-pages) System pages | ENG, SYS and FUEL, adapted to each car | M | 🚗 |
+| 🔶 | [M4](#m4--map-and-trips) Map and trips | The drive drawn live on the map, with the iPhone as GPS; trips saved, replayed, exported | L | 🚗 |
+| 🔶 | [M5](#m5--weather-ahead) Weather ahead | The weather you will meet, where and when | L | 🚗 |
+| 🔶 | [M6](#m6--alerts-and-voice) Alerts and voice | Master Caution, spoken callouts, trouble codes, automatic pages | M | 🚗 |
+| 🔶 | [M7](#m7--fuel-and-range) Fuel and range | Arrive-with-reserve prediction, fuel stops, rest reminder | M | 🚗 |
+| 🔶 | [M8](#m8--learning-and-copilot) Learning and copilot | "Not like your car", briefing and debrief | L | 🚗 |
+| 🔶 | [M9](#m9--hardening) Hardening | A long summer drive without surprises | M | 🚗 |
+| 🔶 | [M10](#m10--public-release) Public release | A stranger can build and use it from the README | M | |
 
 ```mermaid
 flowchart LR
@@ -65,7 +66,7 @@ show the new feature, and no private data enters the repository.
 - Found and fixed: the adapter stalled once, and the app blamed the ignition and waited. It now reconnects.
 - The owner confirmed that RPM matched the dial and that the iPhone was locked during the drive, so every "done when"
   point above is met.
-- **Open before closing M0:** a drive with the stall fix, and hotspot off and on. Both are part of the M1 car test.
+- Closed by the M1 car test: hotspot off and on works, and the new session after a stall helped once in two cases.
 - Left for later on purpose: pairing and encryption of the position link (M4), Portuguese (M2). Until M4, use Canopy Link
   only on your own hotspot or home network: it sends to any iPad running Canopy there.
 
@@ -99,9 +100,13 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
   kinds in the author's own logs from the three cars.
 - In the Simulator each car is recognised and all its signals arrive. After a simulated adapter stall, values
   returned by themselves in 13 s.
-- On GitHub the tests, the private-data scan and the Canopy Link build pass. The Canopy build has not run there yet:
-  GitHub had no Mac free for it.
-- **Open:** both 🚗 points, in all three cars. Redlines for the profiles.
+- All checks pass on GitHub: tests, both app builds and the private-data scan. A run marked as failed with no steps only
+  means that GitHub had no Mac free; run it again.
+
+**Car test on 25 December 2026** ([results](07-m1-car-test.md#results-25-december-2026))
+- Met: data back 6 s after an engine restart at most; 5 Hz or more held for 30 minutes in the CX-5 and MX-5.
+- **Not met: 30 minutes in the CX-60.** The rate was fine (7 Hz), but the adapter hung after 20 minutes and only unplugging
+  helped. Next step: update the adapter's firmware, then repeat.
 
 ---
 
@@ -121,6 +126,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 - 🚗 Readable from the driver's seat at night and in direct sun; sizes adjusted and written down.
 - Drawing stays at 60 frames per second or more on the iPad while recording is simulated.
 
+**State on 25 December 2026**
+- Built. In the Simulator the page is complete with all three cars, in all themes, in both languages and in portrait.
+- The gear stands between RPM and power, after the owner's feedback. The rail is on the left.
+- Old values turn grey with their age, also when the car goes silent altogether.
+- **Open:** 🚗 readability and sizes. Frame rate: written for up to 120 per second, not measured on the iPad.
+
 ---
 
 ## M3 — System pages
@@ -136,6 +147,10 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 **Done when**
 - No page shows an empty gauge on any of the three cars.
 - 🚗 On the CX-60, regeneration and AdBlue values agree with the OBDLink app.
+
+**State on 25 December 2026**
+- Built. Pages show only what the car answers; each group can also fill the large portal on DRIVE.
+- **Open:** 🚗 regeneration and AdBlue against the OBDLink app.
 
 ---
 
@@ -157,6 +172,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 - 🚗 With the iPhone locked, the link recovers by itself after the hotspot drops, and a tunnel shows as an estimated stretch.
 - An iPad that isn't paired receives nothing.
 
+**State on 25 December 2026**
+- Built. In tests a killed app continues its trip, and an iPhone with another code gets nothing. The two apps were paired in
+  two Simulators: wrong code refused and explained on both sides, then the right one, position once per second.
+- Values are stored once per second; live instruments use the full rate.
+- **Open:** 🚗 distance against the trip meter, one hour without gaps, tunnel, hotspot drop with the locked iPhone.
+
 ---
 
 ## M5 — Weather ahead
@@ -177,6 +198,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 - 🚗 On three trips with changing weather, what was announced is compared with what was met, and written down.
 - Next-hour rain and warnings are confirmed available or not for Portugal.
 
+**State on 25 December 2026**
+- Built with Open-Meteo, official warnings from IPMA (Portugal) and radar from RainViewer (off by default).
+- **WeatherKit is not built.** It needs a paid Apple account and a change to it. The interface is ready for it.
+- Confirmed: Open-Meteo and IPMA answer for Portugal. Open-Meteo's rain is hourly here; next-hour rain by the minute is not used.
+- **Open:** 🚗 announced against met weather on three trips.
+
 ---
 
 ## M6 — Alerts and voice
@@ -195,6 +222,11 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 - Across all recorded normal drives: **no false warnings**, and at most one false caution per hour.
 - 🚗 Voice is clear over road noise and through the car's speakers.
 
+**State on 25 December 2026**
+- Built. Each of the 23 alerts has a test where it fires and one where it must not.
+- Over the 9 older recorded drives (7.3 hours, three cars): no warning, one caution, which was right (2 hours without a break).
+- **Open:** 🚗 voice in the car; trouble codes from a real car, so far only simulated.
+
 ---
 
 ## M7 — Fuel and range
@@ -210,6 +242,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 - On recorded trips not used for learning, predicted fuel is within **10 %** for trips over 50 km, and beats
   the simple average. If the detailed model isn't better, the simple one ships.
 - 🚗 The low-reserve caution appears early enough to act on.
+
+**State on 25 December 2026**
+- Built: a physical model per car (weight, drag, climb, wind, temperature) that corrects itself with each trip.
+- Before any learning it was 14 % off on the only recorded trip over 50 km (294 km: 15.1 L estimated, 17.2 L used).
+- **Open: the 10 % goal can't be proven yet**, and neither can that the model beats the simple average. That needs more long trips
+  than have been recorded. Until 3 trips are learned the app says *rough estimate*.
 
 ---
 
@@ -229,6 +267,13 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
   template is used.
 - Below the minimum number of drives, the feature says it is still learning.
 
+**State on 25 December 2026**
+- Built. The language model only rewords; a test proves that text with other numbers is thrown away.
+- Faults put into 25-minute parts of the CX-60's older drives, each compared with the other parts: coolant slowly 12 °C higher was noticed in
+  5 of 8, charging 1.2 V lower in 6 of 8, and nothing was raised on the 8 untouched parts. The misses were parts too short or
+  too different to have five others to compare with.
+- **Open:** fuel trim, oil and filter pressure, because the recorded drives hold too few values of them. More drives will show.
+
 ---
 
 ## M9 — Hardening
@@ -244,6 +289,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
 **Done when**
 - 🚗 A drive of two hours or more with no crash, no manual reconnection and no gap over 15 s.
 - 🚗 One hour in warm weather without the iPad shutting down; what the app reduced, and when, is written down.
+
+**State on 25 December 2026**
+- Two hours on the simulated diesel in the Simulator: no crash, one connection held throughout, longest RPM gap 0.4 s. Memory rose from 240 to 335 MB in the first 25 minutes, peaked at 353 MB and ended at 338 MB. Processor use was steady at about 25 % of one core. The demo database, which also holds earlier test trips, was 4.9 MB. Heat can't be measured in the Simulator.
+- A killed app, a hung adapter and a full disk are handled; the first two were tried in the Simulator.
+- VoiceOver reads the instruments; the track's colours also differ for people who confuse red and green.
+- **Open:** all 🚗 points, a two-hour run and heat on the real iPad, phone calls, split screen, battery over a week.
 
 ---
 
@@ -262,6 +313,12 @@ LE adapter. If the iPhone link fails, plan B is a Bluetooth GPS receiver. M1 to 
   (and Canopy Link on an iPhone).
 - The privacy check passes.
 - The owner publishes the repository.
+
+**State on 25 December 2026**
+- Written: [user guide](09-user-guide.md), [building](10-building.md), form for reporting a car, issue templates, changelog,
+  synthetic sample drive. The repository is already public.
+- Both apps build for the Simulator from a clean copy without the signing file. Canopy is installed on the owner's iPad.
+- **Open:** a free Apple account was not tried. No 1.0: the version is 0.9 until the car test has passed.
 
 ---
 

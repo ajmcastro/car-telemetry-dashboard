@@ -35,7 +35,8 @@ public final class EventLog: @unchecked Sendable {
     /// Hides anything shaped like a VIN, answers that carry one, and the adapter's serial digits.
     public static func redact(_ text: String) -> String {
         text.replacingOccurrences(of: "49 ?0[24][0-9A-F: |]*", with: "<vehicle id>", options: .regularExpression)
-            .replacingOccurrences(of: "\\b[A-HJ-NPR-Z0-9]{17}\\b", with: "<vehicle id>", options: .regularExpression)
+            // Not the 17 digits of an ordinary answer such as 7E8 064100983FA813, which begin with a control unit's address.
+            .replacingOccurrences(of: "\\b(?!7E[89A-F][0-3])[A-HJ-NPR-Z0-9]{17}\\b", with: "<vehicle id>", options: .regularExpression)
             .replacingOccurrences(of: "(MX\\+ )\\d{3,}", with: "$1<serial>", options: .regularExpression)
     }
 }

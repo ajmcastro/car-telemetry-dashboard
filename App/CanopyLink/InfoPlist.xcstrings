@@ -1,0 +1,38 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canopy Link sends your position to Canopy on your iPad."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Canopy Link envia a sua posição ao Canopy no iPad."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canopy Link sends your position to Canopy on your iPad, also while this iPhone is locked."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Canopy Link envia a sua posição ao Canopy no iPad, também com este iPhone bloqueado."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,12 +1,12 @@
 # CLAUDE.md
 
 Canopy (working name): a native iPadOS cockpit dashboard for car data from an OBDLink MX+, with map, weather
-ahead and on-device intelligence. The repository is meant to become public.
+ahead and on-device intelligence. The repository is public.
 
-**Milestones are started only when the owner says so ("Start M0").** Never begin the next one unasked. The plan
+**New milestones are started only when the owner says so.** M1 to M10 were released together on 25 December 2026. The plan
 and its status are in `docs/04-roadmap.md`; update it, and any document the work changes, in the same change.
 
-Status: M1 built, car test (`docs/07-m1-car-test.md`) pending; open points are in `docs/04-roadmap.md`.
+Status: M2 to M10 built, car test (`docs/08-cockpit-car-test.md`) pending; open points are in `docs/04-roadmap.md`.
 
 ## Commands
 
@@ -17,10 +17,10 @@ scripts/check-private-data.sh                # before every commit
 ```
 
 Schemes: `Canopy` (iPad), `CanopyLink` (iPhone). In the Simulator the car is simulated (`-car petrol|diesel|roadster`); on a
-device, launch with `-simulated`. With `Signing.local.xcconfig` the Simulator build has that bundle ID too.
+device, launch with `-simulated`. More launch arguments (page, theme, faults, storm, hang) are in `docs/10-building.md`. With `Signing.local.xcconfig` the Simulator build has that bundle ID too.
 Logs are in each app's Documents folder. The default bundle IDs are `dev.local.canopy[.link]`.
 
-New signal: field in `OBDKit/PIDTable` with a known answer in the tests, then a case in `Telemetry/Signal`.
+`swift run canopy-replay drive.csv --profile …` runs the alert rules over a drive. New signal: field in `OBDKit/PIDTable` with a known answer in the tests, then a case in `Telemetry/Signal`.
 
 ## Rules
 

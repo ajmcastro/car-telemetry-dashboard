@@ -43,9 +43,37 @@ adapter settings. Everything else is rejected in code and covered by a test: mod
 | Another app in front | Values keep coming, a little slower |
 | **Adapter stalled** | Once, 30 s into the drive: connected, but no answer at all for 2 minutes, until it was unplugged. Cause unknown |
 
-The stall and an ignition that is off look alike from a missing answer. The app now asks the adapter for its name to
-tell them apart, and opens a new session if it is silent. Tested on the simulated adapter only: whether a new session
-wakes the real one is still open, and if it doesn't, the app asks to replug it.
+### Measured in the three cars (M1, 25 December 2026)
+
+| | CX-5 | CX-60 | MX-5 |
+|---|---|---|---|
+| Protocol | 7: CAN, 29-bit | 6: CAN, 11-bit, four control units answer | 6: CAN, 11-bit |
+| Requests per second | 19.5 | 14.5–15 | 18 |
+| Values per second | 83 | 74 | 46 |
+| RPM per second, median | 9.0 | 7.1–7.5 | 8.4 |
+
+The outside temperature (`46`) reads higher than the CX-60's own display. That sensor sits where the engine warms it, so the
+app shows the forecast in the status strip, labels the car's value *sensor*, and hints at ice from 5 °C already.
+
+### When the adapter stalls
+
+A stall and an ignition that is off look alike from a missing answer. The app asks the adapter for its name to tell them
+apart. If that stays unanswered too, the adapter itself hangs, and the app opens a new session after 2 s, three times, then
+after 12 s, then every 30 s. After the fourth attempt it says: *unplug it and plug it in*.
+
+| Seen | What ended it |
+|---|---|
+| CX-5, M0 | Unplugging |
+| CX-60, after 20 minutes | Unplugging. More than 20 new sessions, Bluetooth off and on, pairing again and restarting the app didn't help |
+| MX-5, after 9 minutes | A new session, after 19 s |
+
+In all cases the adapter stayed connected and answered nothing, not even its own name. The app can't restart it: it has no
+command for that which works in this state. **The likely cause is old firmware, but that is not proven.** This adapter runs
+r3.1.3, while version 5 is current, and the release notes of the older sister model MX mention a lock-up on busy CAN networks
+fixed in 3.1.5. Update it with OBDLink's own app, parked, before the next test. Skip 5.12.2, which was withdrawn.
+Sources: [firmware notice](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-version-5-13-0-5-13-1-available/27238),
+[withdrawn version](https://community.cyanlabs.net/t/scantool-obdlink-mx-firmware-notice-ver-5-12-2-available/24107),
+[OBDLink MX updates](https://www.scantool.net/downloads/updates/obdlink_mx/).
 
 ## 5.2 Polling plan
 
@@ -58,8 +86,8 @@ wakes the real one is still open, and if it doesn't, the app asks to replug it.
 
 The most overdue value is asked next, and up to five others that are at least 40% due travel along. In a model with the
 20 requests per second measured in M0, that gives the fast group about 10 answers per second, page values 2, and
-slow ones one every 2 s. One value per request would give less than half of it. **These are calculated rates; the
-[car test](07-m1-car-test.md) measures the real ones.**
+slow ones one every 2 s. One value per request would give less than half of it. The cars reached 7 to 9 per second in the fast
+group ([table](#measured-in-the-three-cars-m1-25-december-2026)).
 
 Rules that keep it stable: one request in flight at a time; a value left out of shared answers three times is asked
 alone, and if it stays silent, less often; alert signals (such as coolant, oil, voltage) are never slowed; values that
@@ -107,7 +135,7 @@ can't be true are thrown away and counted.
 | Outside temperature | 46 | – | ✔ | – (forecast) |
 | Barometric pressure | 33 | ✔ | ✔ | ✔ |
 | Time since start | 1F | ✔ | ✔ | ✔ |
-| Stored, pending, permanent codes | modes 03, 07, 0A | asked for in M6 | asked for in M6 | asked for in M6 |
+| Stored, pending, permanent codes | modes 03, 07, 0A | not tried yet | not tried yet | not tried yet |
 
 Lessons already visible in the logs:
 
@@ -138,8 +166,8 @@ Lessons already visible in the logs:
 
 One small JSON file per car type in `Packages/CockpitKit/Sources/Telemetry/Profiles`, chosen from the first characters of
 the VIN and the fuel: name, fuel, tank size, redline, gear ratios, preferred PID for a signal, sign of the hybrid current.
-Normal ranges follow with the alerts (M6). Without a
+Weight and drag are there for the fuel estimate. Without a
 profile the app still works from standard PIDs, using cautious defaults. Contributing one needs no Swift.
 
-Profiles hold **no VIN**. The app keeps the VIN in memory only; from M4 on it stores a one-way hash to recognise a car it
-already knows. No profile has a redline yet: it has to be read from the car.
+Profiles hold **no VIN**. The app keeps the VIN in memory only and stores a one-way hash to recognise a car it already
+knows. The red zones come from photos of the three dashboards.

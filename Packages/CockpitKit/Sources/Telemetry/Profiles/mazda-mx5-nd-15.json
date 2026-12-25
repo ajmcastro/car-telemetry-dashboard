@@ -4,5 +4,10 @@
   "vinPrefixes": ["JMZND6"],
   "fuel": "petrol",
   "tankLitres": 45,
-  "rpmPerKmhByGear": [135, 81, 54, 42, 33.5, 26]
+  "cautionRpm": 7000,
+  "redline": 7500,
+  "maxRpm": 8000,
+  "rpmPerKmhByGear": [135, 81, 54, 42, 33.5, 26],
+  "mass": 1140,
+  "dragArea": 0.6
 }

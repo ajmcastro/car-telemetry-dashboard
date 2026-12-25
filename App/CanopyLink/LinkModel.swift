@@ -18,6 +18,20 @@ final class LinkModel: NSObject {
         didSet { UserDefaults.standard.set(manualAddress, forKey: "address") }
     }
 
+    /// The code shown on the iPad. Without it nothing is sent.
+    private(set) var code = Keychain.load()
+    private(set) var refused = false
+    /// The iPad is there but can't be reached; the code is the first thing to check.
+    private(set) var noAnswer = false
+    var typedCode = ""
+    func pair() {
+        guard let c = PairingCode(typedCode) else { return }
+        Keychain.save(c)
+        code = c
+        typedCode = ""
+        restart()
+    }
+
     private let location = CLLocationManager()
     private var sender: PositionSender?
     private var listening: Task<Void, Never>?
@@ -34,8 +48,10 @@ final class LinkModel: NSObject {
     }
 
     func start() {
-        guard !isRunning else { return }
+        guard !isRunning, let code else { return }
         isRunning = true
+        refused = false
+        noAnswer = false
         note("started, iOS \(UIDevice.current.systemVersion)")
         if permission == .notDetermined { location.requestWhenInUseAuthorization() }
         // Allowed with "While Using" because updates start with the app on screen; iOS shows an indicator.
@@ -43,7 +59,7 @@ final class LinkModel: NSObject {
         location.showsBackgroundLocationIndicator = true
         location.startUpdatingLocation()
 
-        let s = PositionSender(name: UIDevice.current.name, target: target)
+        let s = PositionSender(name: UIDevice.current.name, code: code, target: target)
         sender = s
         listening = Task { [weak self] in for await e in s.events { self?.handle(e) } }
         s.start()
@@ -72,8 +88,10 @@ final class LinkModel: NSObject {
     private func handle(_ event: PositionSender.Event) {
         switch event {
         case .searching: status = "Looking for the iPad"
-        case .connected(let name): peer = name; status = "Connected"
+        case .connected(let name): peer = name; refused = false; noAnswer = false; status = "Connected"
         case .disconnected(let why): peer = nil; status = "Lost, trying again"; note("lost: \(why)"); return
+        case .refused: if !refused { note("refused: the iPad has another code") }; refused = true; status = "Another code"; return
+        case .noAnswer: noAnswer = true; status = "Found, but no connection"
         case .searchFailed(let why): status = "Can't search. Allow Local Network in Settings"; note("search: \(why)"); return
         }
         note(status)

@@ -14,6 +14,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>external-accessory</string>
+		<string>audio</string>
 	</array>
 </dict>
 </plist>

@@ -3,20 +3,19 @@
 **A cockpit for your car, on an iPad.** Live engine data from an OBDLink MX+, your trip on a map, and the
 weather you are about to drive into, laid out like the panoramic display of a modern jet.
 
-![Concept of the main page](docs/images/cockpit-concept.svg)
+![The DRIVE page: dial with speed, RPM and gear, map, small panels and the weather ahead](docs/images/drive.png)
 
-*Design concept with illustrative values, not a screenshot.*
+*Canopy in the iPad Simulator, with the simulated car.*
 
 > [!NOTE]
-> **Status: first tests ([M1](docs/04-roadmap.md)).** Only a plain test screen exists, not the cockpit below. It has
-> been tried with one adapter in one car. This page describes what is planned.
-> "Canopy" is a working name.
+> **Status: version 0.9, before its first drive.** The data engine has been tested in three cars; the cockpit on top of it only
+> on the Mac and in the Simulator. What is open is in the [roadmap](docs/04-roadmap.md). "Canopy" is a working name.
 
 > [!IMPORTANT]
 > Canopy is **advisory only**. It does not replace your car's instruments and must not distract you from
 > driving. It only reads from the car and never writes to it. Check your country's rules on screens in cars.
 
-## What it will do
+## What it does
 
 | | |
 |---|---|
@@ -29,7 +28,7 @@ weather you are about to drive into, laid out like the panoramic display of a mo
 | **Voice** | Short callouts, a briefing before leaving and a debrief on arrival, in English and Portuguese |
 | **Private** | No account, no analytics, no server. Drives stay on your devices |
 
-## What you will need
+## What you need
 
 | | |
 |---|---|
@@ -40,20 +39,18 @@ weather you are about to drive into, laid out like the panoramic display of a mo
 | **To build** | A Mac with Xcode 27 and an Apple account |
 | **In the car** | A firm mount clear of airbags, and a USB-C charger of 30 W or more |
 
-No adapter or car? A simulated car will run the whole app, in the iPad Simulator too.
+No adapter or car? A simulated car runs the whole app, in the iPad Simulator too.
 
-**Free or paid Apple account?** Both are meant to work. With a free account, weather comes from Open-Meteo instead
-of Apple's WeatherKit, and an installed app has to be reinstalled from Xcode every 7 days.
+**Free or paid Apple account?** Both are meant to work; only a paid one has been tried. With a free account, an installed app has
+to be reinstalled from Xcode every 7 days.
 
-## Building it today
+## Getting started
 
 1. Clone the repository and open `App/Canopy.xcodeproj` in Xcode 27.
-2. **Simulator:** choose the scheme *Canopy* and an iPad, then Run. A simulated car starts by itself;
-   the menu *Simulated car* changes the car and causes faults.
-3. **Your own devices:** copy `App/Config/Signing.local.xcconfig.example` to `Signing.local.xcconfig`, fill in your team ID and
-   a prefix of your own, and run *Canopy* on the iPad and *CanopyLink* on the iPhone.
+2. Choose the scheme *Canopy* and an iPad Simulator, then Run. A simulated car starts by itself.
+3. For your own iPad and iPhone, follow [Building](docs/10-building.md), then the [user guide](docs/09-user-guide.md).
 
-Tests: `swift test` in `Packages/CockpitKit`.
+![The MAP page: a route coloured by the weather at the time you get there](docs/images/route.png)
 
 ## Documents
 
@@ -65,9 +62,11 @@ Tests: `swift test` in `Packages/CockpitKit`.
 | [4. Roadmap](docs/04-roadmap.md) | Milestones and when each is done |
 | [5. Vehicle data](docs/05-vehicle-data.md) | Signals, polling, what each car answers |
 | [6. M0 car test](docs/06-m0-car-test.md) | Checklist and results of the first test with the real adapter |
-| [7. M1 car test](docs/07-m1-car-test.md) | Checklist for the data engine, in each car |
-
-The user guide is written with the app and completed in [M10](docs/04-roadmap.md#m10--public-release).
+| [7. M1 car test](docs/07-m1-car-test.md) | Checklist and results for the data engine, in each car |
+| [8. Cockpit car test](docs/08-cockpit-car-test.md) | Checklist for everything built since |
+| [9. User guide](docs/09-user-guide.md) | Setting up, the pages, alerts, when something is missing |
+| [10. Building](docs/10-building.md) | From a clone to your devices; launch arguments; adding a car |
+| [Changelog](CHANGELOG.md) | What changed |
 
 ## Contributing
 

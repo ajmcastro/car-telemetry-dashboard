@@ -1,0 +1,33 @@
+name: My car
+description: Tell us how Canopy works with your car, or propose a profile for it
+title: "Car: "
+labels: [car]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never post a full VIN, positions or a whole drive.** The first 8 characters of the VIN name the model and are enough."
+  - type: input
+    id: car
+    attributes: { label: Car, description: "Make, model, year, engine, gearbox", placeholder: "Mazda CX-5, 2026, 2.5 petrol mild hybrid, automatic" }
+    validations: { required: true }
+  - type: input
+    id: vin
+    attributes: { label: First 8 characters of the VIN, description: "Not more" }
+  - type: input
+    id: adapter
+    attributes: { label: Adapter and firmware, placeholder: "OBDLink MX+, r5.x" }
+  - type: textarea
+    id: works
+    attributes: { label: What works, description: "Which pages and values appear? Are they right?" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is missing or wrong }
+  - type: textarea
+    id: facts
+    attributes: { label: For the profile, description: "Red zone of the rev counter, tank size in litres, weight" }
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options: [{ label: "No full VIN, no positions, no whole drive in this report", required: true }]

@@ -4,5 +4,9 @@
   "vinPrefixes": ["JMZKH0"],
   "fuel": "diesel",
   "tankLitres": 58,
-  "chargingCurrentIsNegative": false
+  "redline": 5000,
+  "maxRpm": 6000,
+  "chargingCurrentIsNegative": false,
+  "mass": 2020,
+  "dragArea": 0.82
 }

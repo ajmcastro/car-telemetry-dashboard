@@ -10,7 +10,7 @@ flowchart LR
         REP["Recorded drive"]
         LOC["iPad motion,<br/>barometer"]
         PHONE["Position: iPhone,<br/>or iPad if it has GPS"]
-        WX["WeatherKit or<br/>Open-Meteo"]
+        WX["Open-Meteo, IPMA"]
     end
     MX --> OBD["OBD session<br/>commands, decoding,<br/>scheduler"]
     SIM --> OBD
@@ -43,7 +43,7 @@ Three rules hold it together:
 ```
 App/                          # thin SwiftUI app
   Canopy.xcodeproj
-  Canopy/                     # pages, instruments, map, app start-up
+  Canopy/                     # Cockpit.swift joins the parts once per second; pages, instruments, map
   CanopyLink/                 # small iPhone app: sends its position to the iPad
   Config/                     # Base.xcconfig, Info.plist, Signing.local.xcconfig.example
 Packages/CockpitKit/          # all logic; builds for iPadOS and macOS
@@ -52,9 +52,10 @@ Packages/CockpitKit/          # all logic; builds for iPadOS and macOS
     OBDSimulator/             # simulated cars that answer adapter commands
     Telemetry/                # signals, hub, computed values, car profiles (JSON), event log
     PositionLink/             # iPhone-to-iPad messages, pairing, choice of source
+    Geo/                      # distances, routes, position of the sun
     Trips/                    # recording, storage, export
     RouteWeather/             # route sampling, forecast providers, threats, glare, wind
-    Intelligence/             # alerts, fuel, phase, baselines
+    Intelligence/             # alerts, fuel, phase, baselines, wording
     canopy-replay/            # Mac command-line tool: replay a drive, list its alerts
   Tests/
 Samples/                      # synthetic drives only
@@ -73,13 +74,14 @@ needs a real device.
 
 **`OBDSession`** (an actor) owns the conversation: one command at a time, timeouts, recovery. Its states are
 `opening → identifying → live`, plus `waitingForCar` when the adapter answers and the car doesn't, and `ended`. The
-app opens a new session 2 s after one ends. While the ignition is off it asks every 2 s for a minute, then every
+app opens a new session 2 s after one ends, and less often if several fail in a row (`RetryLadder`). While the ignition is off it asks every 2 s for a minute, then every
 10 s, to let a parked car sleep. If the adapter itself is silent, it ends the session so that a new one can help.
 
-**`PositionSource`** has two versions: the iPad's own Core Location, and Canopy Link on the iPhone. The link finds the
-iPad with Bonjour and sends small messages over an encrypted connection, set up once with a code shown on the
-iPad. Each position carries its accuracy and time, corrected for the difference between the two clocks. A selector takes
-the best fresh source and marks bridged positions as estimated.
+**Position** comes from Canopy Link on the iPhone, or from the iPad's own GPS if it has one. The link finds the
+iPad with Bonjour and sends small messages over an encrypted connection (TLS 1.2 with a key derived from the code shown on
+the iPad, so both sides must know it). Each position carries its accuracy and time, corrected for the difference between the
+two clocks. When positions stop, in a tunnel for example, the app goes on along the route or the last heading at the car's
+speed for up to 3 minutes, and marks that stretch as estimated.
 
 **`PollScheduler`** decides the next request. Each signal has a wanted rate from its group, the visible page
 and the alerts. The scheduler picks the most overdue one, packs compatible requests together, and measures
@@ -99,12 +101,18 @@ engine starts and ends after the engine has been off for 3 minutes, so a fuel st
 with thresholds from the car's profile. The same engine runs in the app and in `canopy-replay`, so a
 threshold can be tried against every recorded drive before it reaches the car.
 
-**`ForecastProvider`** has two versions, WeatherKit and Open-Meteo. The build picks WeatherKit only when the
-signing configuration enables it.
+**`ForecastProvider`** is the interface to the weather; Open-Meteo stands behind it. WeatherKit was planned as a second one and is
+**not built**: it needs a paid Apple account and a change to it, and Open-Meteo gives every builder the same screens.
+
+**`Baseline`** keeps one typical value per trip, signal and speed range, and compares the running trip with the middle of the
+earlier ones. It counts only warm driving and speaks after five trips.
+
+**`Words`** turns facts into sentences from templates. Apple's on-device model may reword them; `NumberGuard` throws its text
+away if a number appears that isn't in the facts, or if it takes longer than 5 s.
 
 ## 2.4 Storage
 
-SQLite, one file, in the app's private folder, excluded from iCloud backup by default.
+SQLite, through the system's own library without a dependency. One file, in the app's private folder, excluded from iCloud backup by default.
 
 | Table | Holds |
 |---|---|
@@ -116,7 +124,8 @@ SQLite, one file, in the app's private folder, excluded from iCloud backup by de
 | `alert` | rule, start, end, the values that triggered it |
 | `baseline` | learned ranges per car, signal and operating condition |
 
-At 30 samples per second an hour of driving is about 108,000 rows, a few megabytes.
+Values are kept once per second, about 10 to 25 signals, so an hour of driving takes a few megabytes. The demo has a file of its
+own.
 
 Export: CSV and GPX through the share sheet. Export can cut the start and end of the route to hide home and
 work addresses; this is on by default.
@@ -136,10 +145,10 @@ work addresses; this is on by default.
 |---|---|
 | `UISupportedExternalAccessoryProtocols` | Opening the adapter session |
 | Background mode `external-accessory` | Keeping the link while another app is in front |
-| Location, with background mode `location` | Map and trip recording; on the iPhone, sending while locked |
+| Background mode `audio` | Finishing a spoken alert while another app is in front |
+| Location | On the iPhone, also with background mode `location`, sending while locked; on the iPad only if its own GPS is switched on |
 | Local network and Bonjour service, on both devices | Canopy Link |
 | Motion | G-meter and gradient |
-| WeatherKit capability | Only builds that use WeatherKit |
 
 ## 2.7 Testing
 

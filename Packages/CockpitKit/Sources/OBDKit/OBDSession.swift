@@ -25,6 +25,8 @@ public actor OBDSession {
         /// Values that arrived together, each named by its place in the car's answers.
         case readings([FieldID: Double])
         case car(CarDescription)
+        /// Trouble codes, asked for with `requestCodes`.
+        case codes([TroubleCode])
         case note(String)
     }
 
@@ -83,6 +85,22 @@ public actor OBDSession {
     public func setPlan(_ plan: @escaping @Sendable (CarDescription) -> [PollItem]) {
         focus = plan
         if !scheduler.isEmpty { scheduler.replace(plan(car)) }
+    }
+
+    /// Asks the car for its trouble codes at the next free moment. Reading only: nothing in this app can clear them.
+    public func requestCodes() { wantsCodes = true }
+    private var wantsCodes = false
+
+    private func readCodes() async throws {
+        wantsCodes = false
+        var found: [TroubleCode] = []
+        for kind in TroubleCode.Kind.allCases {
+            // A mode that a car doesn't know is answered with nothing, which is no reason to stop.
+            guard let reply = try? await ask(kind.rawValue) else { await settle(); continue }
+            found += reply.messages.flatMap { TroubleCode.decode($0.payload, kind) }
+        }
+        var seen: Set<TroubleCode> = []
+        continuation.yield(.codes(found.filter { seen.insert($0).inserted }))
     }
 
     /// Values per request the car has proved to accept, and PIDs that stopped answering.
@@ -197,6 +215,7 @@ public actor OBDSession {
         var silences = 0
         while true {
             try Task.checkCancellation()
+            if wantsCodes { try await readCodes() }
             // Nothing left to ask can only happen with a plan of single questions.
             let pids = scheduler.next(at: elapsed)
             guard !pids.isEmpty else { try await Task.sleep(for: .milliseconds(100)); continue }

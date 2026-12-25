@@ -14,6 +14,11 @@ public final class PositionSender: @unchecked Sendable {
         case connected(String)
         case disconnected(String)
         case searchFailed(String)
+        /// An iPad was found, but it shows another code.
+        case refused(String)
+        /// An iPad was found, but two attempts to reach it failed. That can be a wrong code too: an iPad has
+        /// several addresses and iOS reports only the last one's error, so a refusal can hide behind a timeout.
+        case noAnswer(String)
     }
 
     public let events: AsyncStream<Event>
@@ -21,6 +26,11 @@ public final class PositionSender: @unchecked Sendable {
     private let queue = DispatchQueue(label: "canopy.position.sender")
     private let name: String
     private let target: Target
+    private let tls: NWProtocolTLS.Options
+    /// Moves to the next iPad found after a refusal.
+    private var turn = 0
+    /// Attempts that failed since the last connection.
+    private var failures = 0
     private let loopbackOnly: Bool
     private let silenceLimit: TimeInterval
     private var browser: NWBrowser?
@@ -31,9 +41,10 @@ public final class PositionSender: @unchecked Sendable {
     private var retryScheduled = false
     private var running = false
 
-    public init(name: String, target: Target = .automatic, loopbackOnly: Bool = false, silenceLimit: TimeInterval = 6) {
+    public init(name: String, code: PairingCode, target: Target = .automatic, loopbackOnly: Bool = false, silenceLimit: TimeInterval = 6) {
         self.name = name
         self.target = target
+        tls = code.tlsOptions()
         self.loopbackOnly = loopbackOnly
         self.silenceLimit = silenceLimit
         (events, output) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(100))
@@ -48,6 +59,9 @@ public final class PositionSender: @unchecked Sendable {
             connect()
         }
     }
+
+    /// Ends the stream of events, for tests.
+    func finish() { output.finish() }
 
     public func stop() {
         queue.sync {
@@ -66,7 +80,7 @@ public final class PositionSender: @unchecked Sendable {
     private func browse() {
         guard running, browser == nil else { return }
         let b = NWBrowser(for: .bonjour(type: PositionLinkDefaults.serviceType, domain: nil),
-                          using: linkParameters(loopbackOnly: false))
+                          using: linkParameters(loopbackOnly: false, tls: nil))
         b.browseResultsChangedHandler = { [weak self] results, _ in
             guard let self else { return }
             found = results.map(\.endpoint).sorted { "\($0)" < "\($1)" }
@@ -94,13 +108,13 @@ public final class PositionSender: @unchecked Sendable {
         let endpoint: NWEndpoint
         switch target {
         case .automatic:
-            guard let first = found.first else { return }
-            endpoint = first
+            guard !found.isEmpty else { return }
+            endpoint = found[turn % found.count]
         case .address(let host, let port):
             endpoint = .hostPort(host: .init(host), port: .init(rawValue: port) ?? .any)
         }
         if case .service(let name, _, _, _) = endpoint { peer = name } else { peer = "\(endpoint)" }
-        let nw = NWConnection(to: endpoint, using: linkParameters(loopbackOnly: loopbackOnly))
+        let nw = NWConnection(to: endpoint, using: linkParameters(loopbackOnly: loopbackOnly, tls: tls))
         let c = LinkConnection(nw, queue: queue, silenceLimit: silenceLimit) { [weak self] c, e in self?.handle(c, e) }
         connection = c
         c.start()
@@ -111,11 +125,20 @@ public final class PositionSender: @unchecked Sendable {
         switch event {
         case .ready:
             isReady = true
+            failures = 0
             c.send(.hello(name: name, version: LinkFraming.version))
             output.yield(.connected(peer))
+        case .message(.alive(let time)): c.send(.time(asked: time, mine: Date().timeIntervalSince1970))
         case .message: break
+        case .refused:
+            turn += 1
+            output.yield(.refused(peer))
         case .closed(let reason):
             connection = nil
+            if !isReady {
+                failures += 1
+                if failures == 2 { output.yield(.noAnswer(peer)) }
+            }
             // Only report a loss of something that was there; failed attempts repeat every second.
             if isReady { output.yield(.disconnected(reason)) }
             isReady = false

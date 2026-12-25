@@ -7,11 +7,12 @@ public enum PositionLinkDefaults {
     public static let port: UInt16 = 52770
 }
 
-func linkParameters(loopbackOnly: Bool) -> NWParameters {
+/// - Parameter tls: nil only for looking around on the network, never for a connection.
+func linkParameters(loopbackOnly: Bool, tls: NWProtocolTLS.Options?) -> NWParameters {
     let tcp = NWProtocolTCP.Options()
     tcp.noDelay = true
     tcp.connectionTimeout = 4
-    let p = NWParameters(tls: nil, tcp: tcp)
+    let p = NWParameters(tls: tls, tcp: tcp)
     p.includePeerToPeer = true
     p.allowLocalEndpointReuse = true
     if loopbackOnly { p.requiredInterfaceType = .loopback }
@@ -24,7 +25,7 @@ func linkParameters(loopbackOnly: Bool) -> NWParameters {
 /// Swift note: Network.framework calls back on a queue. Everything here runs on that queue only, which
 /// the compiler can't check, hence `@unchecked Sendable`.
 final class LinkConnection: @unchecked Sendable {
-    enum Event { case ready, message(LinkMessage), closed(String) }
+    enum Event { case ready, message(LinkMessage), refused, closed(String) }
 
     private let connection: NWConnection
     private let queue: DispatchQueue
@@ -54,8 +55,10 @@ final class LinkConnection: @unchecked Sendable {
                 heard = .now()
                 handler(self, .ready)
                 receive()
-            case .waiting(let e): close("no route: \(e)")
-            case .failed(let e): close("failed: \(e)")
+            case .waiting(let e), .failed(let e):
+                // The other side has another code, or none.
+                if case .tls = e, !ready { handler(self, .refused) }
+                close("no connection: \(e)")
             default: break
             }
         }
@@ -65,7 +68,7 @@ final class LinkConnection: @unchecked Sendable {
         t.setEventHandler { [weak self] in
             guard let self else { return }
             let quiet = Double(DispatchTime.now().uptimeNanoseconds - heard.uptimeNanoseconds) / 1e9
-            if quiet > silenceLimit { close("silent for \(Int(quiet.rounded())) s") } else if ready { send(.alive) }
+            if quiet > silenceLimit { close("silent for \(Int(quiet.rounded())) s") } else if ready { send(.alive(time: Date().timeIntervalSince1970)) }
         }
         t.resume()
         timer = t

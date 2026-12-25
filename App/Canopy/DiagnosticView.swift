@@ -3,7 +3,7 @@ import OBDSimulator
 import SwiftUI
 import Telemetry
 
-/// A plain screen with everything the car says. For testing; the cockpit is M2.
+/// A plain screen with everything the car says, for finding out why something is wrong.
 struct DiagnosticView: View {
     let model: CanopyModel
 
@@ -25,7 +25,7 @@ struct DiagnosticView: View {
     private var header: some View {
         HStack {
             Text("Canopy").font(.title2.bold())
-            Text("M1 test").foregroundStyle(.secondary)
+            Text("Diagnostics").foregroundStyle(.secondary)
             if model.isSimulated { simulation }
             Spacer()
             tag(model.internet == true ? "INTERNET" : "NO INTERNET", model.internet == true ? .green : .orange)

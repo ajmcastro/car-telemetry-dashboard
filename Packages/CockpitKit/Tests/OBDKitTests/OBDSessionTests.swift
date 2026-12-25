@@ -198,4 +198,20 @@ import Testing
         for c in a.received { #expect(throws: Never.self) { try AdapterCommand(c) } }
         #expect(!a.received.isEmpty)
     }
+
+    @Test func readsTroubleCodesBetweenLiveValues() async {
+        let a = Self.adapter(.petrol) { $0.storedCodes = [0x0133, 0x0420, 0xC100]; $0.pendingCodes = [0x0171] }
+        let s = OBDSession(link: a, timing: Self.quick, plan: Self.plan)
+        let task = Task { await s.run() }
+        defer { task.cancel() }
+        var codes: [TroubleCode]?, after = false
+        for await e in s.events {
+            if case .state(.live) = e { await s.requestCodes() }
+            if case .codes(let c) = e { codes = c }
+            if codes != nil, case .readings = e { after = true; break }
+        }
+        #expect(codes?.filter { $0.kind == .stored }.map(\.code) == ["P0133", "P0420", "U0100"])
+        #expect(codes?.filter { $0.kind == .pending }.map(\.code) == ["P0171"])
+        #expect(after)
+    }
 }

@@ -11,6 +11,10 @@
 		CA0000000000000000001101 /* OBDSimulator in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001201 /* OBDSimulator */; };
 		CA0000000000000000001102 /* PositionLink in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001202 /* PositionLink */; };
 		CA0000000000000000001103 /* Telemetry in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001203 /* Telemetry */; };
+		CA0000000000000000001104 /* Geo in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001204 /* Geo */; };
+		CA0000000000000000001105 /* Trips in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001205 /* Trips */; };
+		CA0000000000000000001106 /* RouteWeather in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001206 /* RouteWeather */; };
+		CA0000000000000000001107 /* Intelligence in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000001207 /* Intelligence */; };
 		CA0000000000000000002100 /* PositionLink in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000002200 /* PositionLink */; };
 		CA0000000000000000002101 /* Telemetry in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000002201 /* Telemetry */; };
 /* End PBXBuildFile section */
@@ -43,6 +47,10 @@
 				CA0000000000000000001101 /* OBDSimulator in Frameworks */,
 				CA0000000000000000001102 /* PositionLink in Frameworks */,
 				CA0000000000000000001103 /* Telemetry in Frameworks */,
+				CA0000000000000000001104 /* Geo in Frameworks */,
+				CA0000000000000000001105 /* Trips in Frameworks */,
+				CA0000000000000000001106 /* RouteWeather in Frameworks */,
+				CA0000000000000000001107 /* Intelligence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +117,10 @@
 				CA0000000000000000001201 /* OBDSimulator */,
 				CA0000000000000000001202 /* PositionLink */,
 				CA0000000000000000001203 /* Telemetry */,
+				CA0000000000000000001204 /* Geo */,
+				CA0000000000000000001205 /* Trips */,
+				CA0000000000000000001206 /* RouteWeather */,
+				CA0000000000000000001207 /* Intelligence */,
 			);
 			productName = Canopy;
 			productReference = CA0000000000000000001001 /* Canopy.app */;
@@ -218,12 +230,13 @@
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy receives your position from Canopy Link on your iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Shows your position on the map, on an iPad with its own GPS.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -245,12 +258,13 @@
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Canopy receives your position from Canopy Link on your iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Shows your position on the map, on an iPad with its own GPS.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -278,7 +292,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy.link";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -306,7 +320,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(CANOPY_BUNDLE_PREFIX).canopy.link";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -403,6 +417,22 @@
 		CA0000000000000000001203 /* Telemetry */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Telemetry;
+		};
+		CA0000000000000000001204 /* Geo */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Geo;
+		};
+		CA0000000000000000001205 /* Trips */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Trips;
+		};
+		CA0000000000000000001206 /* RouteWeather */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RouteWeather;
+		};
+		CA0000000000000000001207 /* Intelligence */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Intelligence;
 		};
 		CA0000000000000000002200 /* PositionLink */ = {
 			isa = XCSwiftPackageProductDependency;

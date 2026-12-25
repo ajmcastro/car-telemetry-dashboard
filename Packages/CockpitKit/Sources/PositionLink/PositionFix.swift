@@ -30,12 +30,14 @@ enum LinkMessage: Codable, Sendable, Equatable {
     case hello(name: String, version: Int)
     case fix(PositionFix)
     /// Sent by both sides every two seconds, so that each notices a dead link even without positions.
-    case alive
+    case alive(time: Double)
+    /// The iPhone's answer: the time it was asked, and its own.
+    case time(asked: Double, mine: Double)
 }
 
 /// Messages travel as one line of JSON each.
 struct LinkFraming {
-    static let version = 1
+    static let version = 2
     /// More than this without a line end is not our protocol.
     static let limit = 16 << 10
     enum Failure: Error { case tooLong }

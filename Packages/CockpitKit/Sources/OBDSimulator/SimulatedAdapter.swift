@@ -20,6 +20,11 @@ public final class SimulatedAdapter: AdapterLink {
         public var loseFrameNext = false
         /// Requests for more values than this get no answer, as in some older cars.
         public var maxPerRequest = 6
+        /// Trouble codes as the car sends them, two bytes each: 0x0133 is P0133.
+        public var storedCodes: [UInt16] = []
+        public var pendingCodes: [UInt16] = []
+        /// Data bytes to answer for a PID whatever the drive does, such as an overheated engine.
+        public var fixed: [UInt8: [UInt8]] = [:]
         public var latency: Duration = .milliseconds(30)
         public init() {}
     }
@@ -89,7 +94,12 @@ public final class SimulatedAdapter: AdapterLink {
         let digits = Array(text)
         let request = stride(from: 0, to: digits.count - 1, by: 2).compactMap { UInt8(String(digits[$0...$0 + 1]), radix: 16) }
         let t = (ContinuousClock.now - start) / .seconds(1)
-        let answers = car.answers(request, at: t, maxPerRequest: c.maxPerRequest).map { car.frames($0.0, $0.1) }
+        if let mode = request.first, [0x03, 0x07, 0x0A].contains(mode) {
+            let codes = mode == 0x07 ? c.pendingCodes : c.storedCodes
+            let payload = [mode + 0x40, UInt8(codes.count)] + codes.flatMap { [UInt8($0 >> 8), UInt8($0 & 255)] }
+            return car.frames(car.units[0].address, payload).joined(separator: "\r")
+        }
+        let answers = car.answers(request, at: t, maxPerRequest: c.maxPerRequest, fixed: c.fixed).map { car.frames($0.0, $0.1) }
         // Frames of several control units arrive mixed.
         var lines: [String] = []
         for i in 0..<(answers.map(\.count).max() ?? 0) { for a in answers where i < a.count { lines.append(a[i]) } }

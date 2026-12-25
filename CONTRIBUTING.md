@@ -1,7 +1,7 @@
 # Contributing
 
-The project is at an early stage, so the most useful contributions now are comments on the
-[documents](README.md#documents) and facts about cars and adapters.
+The most useful contributions now are reports from other cars: open an issue with the form **My car**. How to build and test
+is in [Building](docs/10-building.md).
 
 ## Never post private data
 
@@ -19,7 +19,8 @@ Useful, and needs no programming: make, model, year, engine and fuel; the list o
 OBDLink app shows it); anything that reads wrongly. Leave out the VIN.
 
 A **car profile** is one small JSON file; copy one from `Packages/CockpitKit/Sources/Telemetry/Profiles`. Give at most the first
-8 characters of the VIN: they name the model, the rest names your car.
+8 characters of the VIN: they name the model, the rest names your car. Required are `id`, `name`
+and `vinPrefixes`; without the others the app uses cautious defaults.
 
 ## Rules for code
 

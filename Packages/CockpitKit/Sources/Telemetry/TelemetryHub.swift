@@ -24,6 +24,7 @@ public struct TelemetryHub: Sendable {
     public struct Point: Sendable, Equatable {
         public let time: Double
         public let value: Double
+        public init(time: Double, value: Double) { self.time = time; self.value = value }
     }
 
     struct Sample { var time: Double; var value: Double; var estimated: Bool }

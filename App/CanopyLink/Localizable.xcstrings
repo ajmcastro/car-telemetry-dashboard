@@ -1,0 +1,236 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "An iPad was found but doesn't let this iPhone in. Check that Canopy is open there and type its code again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foi encontrado um iPad que não aceita este iPhone. Verifique se o Canopy está aberto nele e escreva outra vez o código."
+          }
+        }
+      }
+    },
+    "Another code": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro código"
+          }
+        }
+      }
+    },
+    "Both devices must be on the same network. In the car, turn on this iPhone's hotspot and join it from the iPad.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os dois aparelhos têm de estar na mesma rede. No carro, ligue o hotspot deste iPhone e ligue o iPad a ele."
+          }
+        }
+      }
+    },
+    "Can't search. Allow Local Network in Settings": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem acesso. Permita Rede local nas Definições"
+          }
+        }
+      }
+    },
+    "Code": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado"
+          }
+        }
+      }
+    },
+    "Found, but no connection": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrado, mas sem ligação"
+          }
+        }
+      }
+    },
+    "GPS accuracy": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisão do GPS"
+          }
+        }
+      }
+    },
+    "In Canopy on the iPad, open Settings › iPhone and type the code shown there. Once is enough.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Canopy do iPad, abra Definições › iPhone e escreva aqui o código. Uma vez chega."
+          }
+        }
+      }
+    },
+    "Location is off for Canopy Link. Turn it on in Settings › Apps › Canopy Link.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A localização está desligada. Ligue-a em Definições › Aplicações › Canopy Link."
+          }
+        }
+      }
+    },
+    "Looking for the iPad": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À procura do iPad"
+          }
+        }
+      }
+    },
+    "Lost, trying again": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligação perdida, a tentar de novo"
+          }
+        }
+      }
+    },
+    "Only if the iPad isn't found": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só se o iPad não for encontrado"
+          }
+        }
+      }
+    },
+    "Pair": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar"
+          }
+        }
+      }
+    },
+    "Pair with your iPad": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar com o iPad"
+          }
+        }
+      }
+    },
+    "Positions sent": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posições enviadas"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parado"
+          }
+        }
+      }
+    },
+    "The iPad found has another code. Type the one it shows under Settings › iPhone.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPad encontrado tem outro código. Escreva o que ele mostra em Definições › iPhone."
+          }
+        }
+      }
+    },
+    "You can lock the iPhone now.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já pode bloquear o iPhone."
+          }
+        }
+      }
+    },
+    "iPad address": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereço do iPad"
+          }
+        }
+      }
+    },
+    "waiting": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "à espera"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

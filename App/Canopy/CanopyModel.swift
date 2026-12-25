@@ -25,6 +25,8 @@ final class CanopyModel {
     @ObservationIgnored private(set) var packing = 0
     @ObservationIgnored private var silentSince: TimeInterval?
     // Position
+    /// An iPhone tried with another code and none is connected since.
+    private(set) var phoneRefused = false
     private(set) var phoneState = "Waiting for the iPhone"
     private(set) var phoneConnected = false
     private(set) var fix: PositionFix?
@@ -36,7 +38,13 @@ final class CanopyModel {
     private(set) var address = ""
     private(set) var lines: [Line] = []
 
-    let isSimulated: Bool
+    private(set) var isSimulated: Bool
+    /// The code Canopy Link must have. Kept in the keychain.
+    private(set) var code: PairingCode
+    /// Raised after every contact with the car, so that others can react without watching each value.
+    @ObservationIgnored private(set) var car: CarDescription?
+    @ObservationIgnored var onEvent: (OBDSession.Event) -> Void = { _ in }
+    @ObservationIgnored private var focus: Set<Signal> = []
     var simulatedKind = SimulatedCar.Kind.petrol { didSet { if simulatedKind != oldValue { note("simulated car: \(simulatedKind.rawValue)"); simulated?.unplug() } } }
     private(set) var ignition = true
     private var simulated: SimulatedAdapter?
@@ -45,17 +53,23 @@ final class CanopyModel {
     private var lineCount = 0
     private var started = false
     private var link: MFiAdapterLink?
-    private var silentSessions = 0
+    private var ladder = RetryLadder()
+    /// Only pulling the plug can help.
+    var isStuck: Bool { ladder.isStuck && !isLive }
     private let network = NWPathMonitor(requiredInterfaceType: .wifi)
-    private let positions = PositionReceiver(name: UIDevice.current.name)
+    private var positions: PositionReceiver
+    private var positionTask: Task<Void, Never>?
     var logURL: URL? { log?.flush(); return log?.url }
 
     init() {
         #if targetEnvironment(simulator)
         isSimulated = true
         #else
-        isSimulated = CommandLine.arguments.contains("-simulated")
+        isSimulated = CommandLine.arguments.contains("-simulated") || UserDefaults.standard.bool(forKey: "demo")
         #endif
+        let code = Keychain.code()
+        self.code = code
+        positions = PositionReceiver(name: UIDevice.current.name, code: code)
         if let kind = UserDefaults.standard.string(forKey: "car").flatMap(SimulatedCar.Kind.init) { simulatedKind = kind }
     }
 
@@ -66,17 +80,56 @@ final class CanopyModel {
         started = true
         UIApplication.shared.isIdleTimerDisabled = true
         log = try? EventLog(folder: .documentsDirectory, name: "canopy")
-        note("Canopy M1, iPadOS \(UIDevice.current.systemVersion)\(isSimulated ? ", SIMULATED CAR" : "")")
+        note("Canopy \(Self.version), iPadOS \(UIDevice.current.systemVersion)\(isSimulated ? ", SIMULATED CAR" : "")")
         if !isSimulated {
             watchAccessories()
             listAccessories()
         }
         watchWiFi()
         Task { await runAdapter() }
-        Task { await runPositions() }
+        positionTask = Task { await runPositions() }
         Task { await checkInternet() }
         Task { await summarise() }
     }
+
+    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+
+    /// Changes between the real and the simulated car.
+    func setDemo(_ on: Bool) {
+        guard on != isSimulated else { return }
+        UserDefaults.standard.set(on, forKey: "demo")
+        isSimulated = on
+        note(on ? "demo on, SIMULATED CAR" : "demo off")
+        hub = TelemetryHub()
+        car = nil
+        carName = "–"
+        fix = nil
+        if on { link?.close() } else { simulated?.unplug(); watchAccessories() }
+    }
+
+    /// A new code: every paired iPhone has to be paired again.
+    func newCode() {
+        code = .random()
+        Keychain.save(code)
+        positionTask?.cancel()
+        positions.stop()
+        positions = PositionReceiver(name: UIDevice.current.name, code: code)
+        positionTask = Task { await runPositions() }
+        note("position: new pairing code")
+    }
+
+    /// The signals on screen are asked for more often.
+    func setFocus(_ signals: Set<Signal>) {
+        guard signals != focus else { return }
+        focus = signals
+        let session = session
+        Task { await session?.setPlan { SignalPlan(car: $0, profile: .matching($0)).items(focus: signals) } }
+    }
+
+    func requestCodes() { let session = session; Task { await session?.requestCodes() } }
+
+    /// Values that don't come from the car.
+    func put(_ signal: Signal, _ value: Double, estimated: Bool = false) { hub.put(signal, value, at: Self.now, estimated: estimated) }
 
     func mark(_ text: String) { note("MARK \(text)") }
     func appPhase(_ phase: String) { note("app is \(phase)") }
@@ -109,7 +162,10 @@ final class CanopyModel {
         }
     }
 
+    private var watching = false
     private func watchAccessories() {
+        guard !watching else { return }
+        watching = true
         EAAccessoryManager.shared().registerForLocalNotifications()
         let center = NotificationCenter.default
         center.addObserver(forName: .EAAccessoryDidConnect, object: nil, queue: .main) { [weak self] _ in
@@ -128,6 +184,8 @@ final class CanopyModel {
             if isSimulated {
                 var c = SimulatedAdapter.Conditions()
                 c.ignition = ignition
+                Self.setFaults(&c, hasFaults)
+                c.frozen = isHung
                 let a = SimulatedAdapter(simulatedKind, c, elapsed: 60)
                 simulated = a
                 await run(a)
@@ -139,19 +197,32 @@ final class CanopyModel {
             } else {
                 adapterState = "No adapter connected"
             }
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: ladder.pause)
         }
     }
 
     // Faults of the simulated car.
     func setIgnition(_ on: Bool) { ignition = on; note("simulated ignition \(on ? "on" : "off")"); simulated?.change { $0.ignition = on } }
     func freezeAdapter() { note("simulated adapter stall"); simulated?.change { $0.frozen = true } }
+    /// Makes something wrong with the simulated car, to see what the app does.
+    var hasFaults = UserDefaults.standard.bool(forKey: "faults") { didSet { note("simulated faults \(hasFaults)"); let on = hasFaults; simulated?.change { Self.setFaults(&$0, on) } } }
+    /// The adapter answers nothing, also after connecting again, until this is off: the hang of the first car
+    /// test, which only unplugging ended.
+    var isHung = false { didSet { note("simulated hang \(isHung)"); let on = isHung; simulated?.change { $0.frozen = on } } }
+    /// Bad weather made up ahead of the simulated car.
+    var hasStorm = UserDefaults.standard.bool(forKey: "storm")
+    nonisolated private static func setFaults(_ c: inout SimulatedAdapter.Conditions, _ on: Bool) {
+        c.storedCodes = on ? [0x0128, 0x0420] : []
+        c.pendingCodes = on ? [0x0171] : []
+        // 121 °C, and the warning lamp with two codes.
+        c.fixed = on ? [0x05: [161], 0x67: [1, 161, 0], 0x01: [0x82, 0x07, 0x65, 0]] : [:]
+    }
     func unplugAdapter() { note("simulated adapter unplugged"); simulated?.unplug() }
 
     private func run(_ link: any AdapterLink) async {
         // The protocol found last time is tried first. If the car is another one, the adapter searches as usual.
         let hint = isSimulated ? nil : UserDefaults.standard.string(forKey: "protocol")
-        let session = OBDSession(link: link, protocolHint: hint) { SignalPlan(car: $0, profile: .matching($0)).items() }
+        let session = OBDSession(link: link, protocolHint: hint) { [focus] in SignalPlan(car: $0, profile: .matching($0)).items(focus: focus) }
         self.session = session
         let task = Task { await session.run() }
         for await event in session.events { handle(event) }
@@ -160,19 +231,22 @@ final class CanopyModel {
 
     private func handle(_ event: OBDSession.Event) {
         let now = Self.now
+        defer { onEvent(event) }
         switch event {
         case .state(let s):
             isLive = s == .live
-            if isLive { silentSessions = 0; rpmMeter = RateMeter(); requestMeter = RateMeter(); valueMeter = RateMeter() }
+            if isLive { ladder.answered(); rpmMeter = RateMeter(); requestMeter = RateMeter(); valueMeter = RateMeter() }
             else if silentSince == nil, rpmMeter.count > 0 { silentSince = rpmMeter.last }
-            if s == .ended(OBDSession.adapterSilent) { silentSessions += 1 }
+            if case .ended(let why) = s { ladder.ended(adapterSilent: why == OBDSession.adapterSilent) }
+            // The adapter answers again, even if the car doesn't.
+            if s == .waitingForCar { ladder.answered() }
             adapterState = switch s {
             case .opening: "Opening the session"
             case .identifying: "Talking to the adapter"
             case .waitingForCar: "Adapter OK, car silent (ignition off?)"
             case .live: "Live"
             case .ended(OBDSession.adapterSilent):
-                silentSessions < 3 ? "MX+ not answering, reconnecting" : "MX+ not answering: unplug it and plug it in again"
+                !ladder.isStuck ? "MX+ not answering, reconnecting" : "MX+ not answering: unplug it and plug it in again"
             case .ended(let why): "Ended: \(why)"
             }
             note("adapter: \(adapterState)")
@@ -189,6 +263,7 @@ final class CanopyModel {
                 silentSince = nil
             }
         case .car(let car):
+            self.car = car
             let profile = CarProfile.matching(car)
             let plan = SignalPlan(car: car, profile: profile)
             hub.start(plan: plan, profile: profile)
@@ -196,6 +271,7 @@ final class CanopyModel {
             if !isSimulated { UserDefaults.standard.set(car.protocolNumber, forKey: "protocol") }
             note("car: \(profile.id), \(car)")
             note("signals: " + plan.sources.map { "\($0.key.rawValue) \($0.value)" }.sorted().joined(separator: ", "))
+        case .codes(let codes): note("trouble codes: " + (codes.isEmpty ? "none" : codes.map { "\($0.code) \($0.kind)" }.joined(separator: ", ")))
         case .note(let text): note("adapter: \(text)")
         }
     }
@@ -208,14 +284,16 @@ final class CanopyModel {
     // MARK: Position
 
     private func runPositions() async {
+        let positions = positions
         positions.start()
-        for await event in positions.events {
+        for await event in positions.events where !isSimulated || !demoPositions {
             switch event {
             case .listening(let port):
                 address = Self.wifiAddress().map { "\($0):\(port)" } ?? "no Wi-Fi address"
                 note("position: listening on port \(port)")
             case .connected(let name):
                 phoneConnected = true
+                phoneRefused = false
                 phoneState = "Connected to \(name)"
                 note("position: iPhone connected")
             case .fix(let f):
@@ -227,6 +305,10 @@ final class CanopyModel {
                 phoneDrops += 1
                 phoneState = "Lost: \(why)"
                 note("position: lost, \(why)")
+            case .refused:
+                // The iPhone tries every few seconds; one line in the log is enough.
+                if !phoneRefused { note("position: an iPhone with another code was refused") }
+                phoneRefused = true
             case .failed(let why): note("position: \(why)")
             }
         }
@@ -253,6 +335,10 @@ final class CanopyModel {
         }
         return nil
     }
+
+    /// The simulated car brings its own position.
+    @ObservationIgnored var demoPositions = !UserDefaults.standard.bool(forKey: "realPhone")
+    func demo(_ f: PositionFix) { fix = f; fixDelay = 0; fixMeter.add(at: Self.now) }
 
     // MARK: Evidence
 

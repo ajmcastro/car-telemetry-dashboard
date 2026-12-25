@@ -174,7 +174,7 @@ public struct SimulatedCar: Sendable {
     }
 
     /// The payload each control unit answers to a request, or nothing if it stays silent.
-    func answers(_ request: [UInt8], at t: Double, maxPerRequest: Int) -> [(UInt16, [UInt8])] {
+    func answers(_ request: [UInt8], at t: Double, maxPerRequest: Int, fixed: [UInt8: [UInt8]] = [:]) -> [(UInt16, [UInt8])] {
         guard let mode = request.first else { return [] }
         if request == [0x09, 0x02] { return [(units[0].address, [0x49, 0x02, 0x01] + Array(vin.utf8))] }
         guard mode == 0x01, request.count > 1, request.count - 1 <= maxPerRequest else { return [] }
@@ -182,7 +182,7 @@ public struct SimulatedCar: Sendable {
             var out: [UInt8] = [0x41]
             for pid in request.dropFirst() {
                 if pid % 0x20 == 0 { if let b = bitmap(pid, of: unit.pids) { out += [pid] + b } }
-                else if unit.pids.contains(pid) { out += [pid] + data(pid, at: t) }
+                else if unit.pids.contains(pid) { out += [pid] + (fixed[pid] ?? data(pid, at: t)) }
             }
             return out.count > 1 ? (unit.address, out) : nil
         }

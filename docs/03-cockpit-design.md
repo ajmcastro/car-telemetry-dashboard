@@ -10,7 +10,7 @@
    accent.
 2. **Position before number.** Each value sits on a bar with its normal range marked, so "in the middle"
    can be seen without reading.
-3. **The same thing in the same place.** Status strip on top, page rail on the right, weather timeline at the
+3. **The same thing in the same place.** Status strip on top, page rail on the left, weather timeline at the
    bottom, on every page.
 4. **Everything has an age.** Old data goes grey and shows how old it is.
 5. **One tap.** No swipes, long presses or menus are needed while driving.
@@ -26,7 +26,7 @@
 | **Page rail** | Six fixed buttons, 76 pt wide and more than 120 pt tall. A dot marks a page with an active alert |
 
 The rail belongs on the side nearest the driver. With the iPad in the centre of a left-hand-drive car that is
-the **left**, which will be the default; the drawing shows the right-hand-drive version. It is a setting.
+the **left**, which is the default; the drawing shows the right-hand-drive version. It is a setting.
 
 ## 3.3 Pages: values that belong together
 
@@ -41,14 +41,18 @@ Grouping follows cause and effect, not the PID list: each page answers one quest
 | **NAV** | Where am I, and what weather is coming? | Full-screen map: track coloured by speed, consumption or altitude; route coloured by weather; radar; wind; warnings |
 | **LOG** | What happened? | Trips, replay, trouble codes, debrief. Mostly for when parked |
 
-The G-meter and acceleration live in a sub-portal available on every page.
+The G-meter is one of the small panels.
+
+The gear stands large between RPM and power, because two of the three cars don't show it themselves. The status strip shows
+what the car is doing (*Warming up*, *Town*, *Cruise*). Pages can follow that by themselves; it is **off by default**, and a
+page chosen by hand stays for 10 minutes.
 
 ## 3.4 NAV in detail
 
 - **Behind the car:** the track already driven, coloured by a chosen value.
 - **Ahead:** the route, coloured by the worst weather expected *when you get there*, with a tag at each
   threat: time, intensity, wind.
-- **Overlays:** radar, wind arrows, official warnings, fuel stops. Each can be switched off.
+- **Overlays:** fuel stations when needed, and rain radar if switched on. Wind and official warnings appear as words, not arrows.
 - **Without a destination:** the app shows the weather around the car and in the direction of travel. It does
   not pretend to know the route.
 
@@ -77,9 +81,9 @@ The destination is set before leaving, by search, favourite or recent trip.
 
 Automatic by sun position and ambient light, or fixed by hand. Font: SF Pro with fixed-width digits, so numbers
 don't jump. Main value 148 pt, secondary values at least 28 pt, labels at least 14 pt; **labels are never needed
-to understand a normal state**. Final sizes are decided in the car, at arm's length (M2).
+to understand a normal state**. Final sizes are decided in the car, at arm's length: see the [car test](08-cockpit-car-test.md).
 
-English and Portuguese from the first page. Units: km or miles, °C or °F, bar, kPa or psi, L/100 km or mpg.
+English and Portuguese from the first page. Units: km and L/100 km or miles and mpg, °C or °F.
 
 ## 3.7 While moving
 
